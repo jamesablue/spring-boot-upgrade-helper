@@ -117,8 +117,7 @@ fetch_bom_versions() {
   # Lines in the POM look like: <some-lib.version>1.2.3</some-lib.version>
   echo "$pom" \
     | sed -n '/<properties>/,/<\/properties>/p' \
-    | grep -oP '<([a-zA-Z0-9._-]+\.version)>[^<]+</\1>' \
-    | sed -E 's/<([^>]+)>([^<]+)<\/\1>/\1=\2/' \
+    | sed -n 's/.*<\([a-zA-Z0-9._-]*\.version\)>\([^<]*\)<\/\1>.*/\1=\2/p' \
     | sort
 }
 
